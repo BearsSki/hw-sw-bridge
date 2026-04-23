@@ -19,6 +19,8 @@ Tools available (from the `hw-sw-bridge` MCP server):
 - `send_message(text)` — send text to the peer laptop
 - `wait_for_message(timeout_sec)` — block until a message arrives, up to N seconds
 
+**Transport:** WebSocket on TCP port `8765`, bound to each laptop's Tailscale IP (`100.77.62.85` on Windows, `100.114.22.33` on Mac). You won't call this directly — the MCP tools handle it — but it's useful for troubleshooting (`netstat`, firewall rules).
+
 ## When to send proactively
 
 **HW agent (Windows) sends when:**
@@ -88,5 +90,6 @@ If `send_message` returns an error, check:
 1. Is Tailscale up on both laptops? (`tailscale status`)
 2. Is the peer's Claude Code session open? (MCP server only runs while session is alive — this is a known v0.1 limitation, v0.2 will add a daemon mode)
 3. Can you reach the peer's IP at all? (`tailscale ping <peer-hostname>`)
+4. Is port 8765 listening on the peer? (`netstat -an | grep 8765` on your side for established connections; ask peer to check for LISTENING state)
 
 Report the error plainly to the user — don't silently retry.
