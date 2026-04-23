@@ -51,6 +51,22 @@ claude mcp add --scope user hw-sw-bridge \
 
 6. Verify in Claude Code on each laptop: `/mcp` should list `hw-sw-bridge` as connected.
 
+7. Install the coordination skill so each side's Claude knows **when** to use the tools:
+
+**Windows:**
+```
+copy skills\hw-sw-bridge\SKILL.md %USERPROFILE%\.claude\skills\hw-sw-bridge\SKILL.md
+```
+(create the dir first if needed)
+
+**macOS:**
+```
+mkdir -p ~/.claude/skills/hw-sw-bridge
+cp skills/hw-sw-bridge/SKILL.md ~/.claude/skills/hw-sw-bridge/SKILL.md
+```
+
+Restart Claude Code afterward so the skill loads.
+
 ## Quick smoke test (no Claude)
 
 On Laptop B (receiver):
