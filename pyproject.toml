@@ -1,0 +1,16 @@
+[project]
+name = "hw-sw-bridge"
+version = "0.1.0"
+description = "MCP server bridging two Claude Code agents over Tailscale"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.0.0",
+    "websockets>=13.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+hw-sw-bridge = "hw_sw_bridge.server:main"
